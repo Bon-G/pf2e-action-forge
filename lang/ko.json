@@ -1,0 +1,961 @@
+{
+  "AF": {
+    "title": "행동 제작기",
+    "listTitle": "행동 제작 목록",
+    "ui": {
+      "open": "행동 제작기",
+      "openList": "제작 목록",
+      "folder": "행동 제작기",
+      "secBasic": "1. 기본 정보",
+      "secActivate": "2. 활성화",
+      "secFreq": "3. 사용 빈도",
+      "secReq": "4. 요구 사항",
+      "secTrigger": "5. 트리거",
+      "secEffects": "6. 효과",
+      "secVfx": "7. 시각 이펙트 (JB2A)",
+      "secAuthor": "8. 추가 설명 (선택)",
+      "name": "이름",
+      "unnamed": "이름 없는 행동",
+      "img": "아이콘",
+      "browse": "찾아보기",
+      "autoIcon": "아이콘 자동 선택",
+      "output": "제작 형태",
+      "actions": "액션 수",
+      "extraTraits": "추가 트레잇 선택 (기본은 없음)",
+      "freqOn": "사용 빈도 제한",
+      "freqMax": "횟수",
+      "freqSpan": "기간",
+      "freqUnit": "단위",
+      "reqOn": "요구 사항 사용",
+      "addReq": "+ 요구 사항 추가",
+      "itemType": "아이템 유형",
+      "weaponRange": "무기 종류",
+      "usage": "사용 방식",
+      "ownKind": "종류",
+      "ownWhat": "소유해야 하는 피트/액션",
+      "reqHintConsumable": "아이템 유형 요구 사항을 만족하는 장비에만 부여할 수 있습니다. 하나도 지정하지 않으면 모든 물리 아이템에 부여할 수 있습니다.",
+      "reqHintAction": "아이템 유형 요구 사항은 '해당 조건의 장비를 착용·장비 중일 때만 사용 가능'으로 검사합니다.",
+      "trigOn": "트리거 사용",
+      "trigKind": "트리거 종류",
+      "trigSubject": "대상",
+      "trigRange": "사정거리",
+      "hitResult": "피격 결과",
+      "trigTrait": "행동 트레잇",
+      "trigSave": "내성 종류",
+      "trigSaveResult": "내성 결과",
+      "addEffect": "+ 효과 추가",
+      "addResult": "+ 결과 추가",
+      "who": "누구에게",
+      "range": "사정거리",
+      "shape": "범위 유형",
+      "size": "크기(피트)",
+      "width": "폭(피트)",
+      "check": "판정 방식",
+      "strikeN": "공격 횟수",
+      "save": "내성",
+      "basic": "기본 내성 (성공 시 절반)",
+      "dcMode": "DC 기준",
+      "when": "적용 조건",
+      "dice": "주사위 수",
+      "die": "주사위",
+      "flat": "고정값",
+      "dtype": "피해 유형",
+      "persistent": "지속",
+      "cond": "상태",
+      "value": "수치",
+      "dur": "지속시간",
+      "selector": "대상 수치",
+      "btype": "보너스 유형",
+      "gainN": "추가 액션 수",
+      "useAction": "사용할 액션",
+      "useSpell": "사용할 주문",
+      "spellRank": "랭크",
+      "spellRankHint": "랭크 0 = 주문의 기본(최소) 랭크로 사용합니다.",
+      "forgeOn": "주문 제작기가 켜져 있어 제작기로 만든 주문도 인식합니다 (검색칸을 비워 두면 목록이 나옵니다).",
+      "dropHere": "여기에 아이템을 드래그 앤 드롭",
+      "dropItem": "아이템만 놓을 수 있습니다.",
+      "searchPh": "이름으로 검색…",
+      "noResult": "결과 없음",
+      "vfxAuto": "이펙트 자동 연결",
+      "vfxColor": "색상",
+      "vfxPreview": "미리보기",
+      "vfxNoSeq": "Sequencer/JB2A 가 필요합니다.",
+      "vfxNeedToken": "토큰을 선택하세요.",
+      "auto": "자동",
+      "none": "사용 안 함",
+      "reset": "초기화",
+      "gmCreate": "바로 생성(GM)",
+      "saveList": "목록에 저장",
+      "submit": "GM 에게 제출",
+      "openItem": "아이템 열기",
+      "ok": "확인",
+      "strikePick": "Strike 선택",
+      "cancel": "취소",
+      "atkMode": "공격 방식",
+      "atkCount": "공격 횟수",
+      "atkRange": "사정거리",
+      "atkMod": "상황 수정치",
+      "bonusDie": "명중 시 무기 주사위 +1",
+      "lineLen": "직선 길이(피트)",
+      "req": "실행 조건",
+      "atkHint": {
+        "single": "대상 하나에게 Strike 굴림판을 엽니다.",
+        "multi": "굴림판에서 서로 다른 적을 최대 횟수만큼 골라 각각 굴립니다.",
+        "best": "한 적에게 여러 번 굴린 뒤, 가장 높은 굴림 하나를 직접 클릭해 선택합니다. 피해는 한 번만 굴립니다.",
+        "sweep": "공격 굴림 한 번을 인접한 모든 적의 AC 와 비교하고, 피해를 명중한 적들에게 나눕니다.",
+        "pierce": "대상에게 굴린 뒤 자신에게서 대상 방향의 직선을 놓고, AC 가 굴림 총합보다 낮은 대상에게 피해를 줍니다."
+      },
+      "skillStat": "기능",
+      "skillVs": "맞서는 방어",
+      "skillMap": "다중 공격 페널티 적용·집계",
+      "skillResult": "성공 시",
+      "moveFrac": "이동 거리",
+      "moveLeap": "도약(Leap)",
+      "moveWait": "이동이 끝날 때까지 기다림",
+      "moveHint": "어떤 이동 유형이든 쓸 수 있도록 가장 빠른 속도를 기준으로 하며, 이동 리마인더 아이콘이 생겨 그만큼은 액션 칸을 쓰지 않습니다. '기다림'을 켜면 이동을 마친 뒤 확인을 눌러야 다음 단계(공격 등)로 넘어갑니다.",
+      "markHint": "판정 없이 대상을 표식으로 지정합니다. 표식 대상에게 주는 Strike 피해에 주사위가 더해집니다(이전 표식은 해제).",
+      "equipHint": "들고 있는 무기를 집어넣고, 이 액션을 부여한 무기(없으면 고른 무기)를 손에 듭니다.",
+      "guardCount": "원뿔 수",
+      "guardLen": "원뿔 길이(피트)",
+      "guardHint": "사용할 때 원뿔마다 화면을 클릭해 방향을 정합니다. 한쪽 원뿔 안의 존재가 다른 쪽 원뿔 안의 아군에게 피해를 주면, 수호자에게 대신 막을 대상을 고르는 창이 뜹니다.",
+      "gainRestrict": "사용 제한",
+      "choice": "선택지",
+      "chooseN": "대상당 선택 수",
+      "areaOrigin": "범위 시작점",
+      "pushDist": "밀어내는 거리(피트)",
+      "mapMode": "다중 공격 페널티 계산",
+      "mapHint": {
+        "normal": "공격할 때마다 순서대로 MAP 이 올라갑니다.",
+        "deferred": "모든 공격을 현재 MAP 으로 굴리고, 끝난 뒤에 공격 횟수를 한꺼번에 더합니다.",
+        "none": "MAP 을 적용하지 않습니다."
+      },
+      "samples": "샘플 액션 17종 만들기",
+      "grant": "아이템에 부여",
+      "grantManage": "부여 관리"
+    },
+    "output": {
+      "action": "액션 아이템",
+      "consumable": "소모품 (장비에 부여)"
+    },
+    "act": {
+      "1": "1 액션",
+      "2": "2 액션",
+      "3": "3 액션",
+      "var": "1~3 액션 (다양함)",
+      "reaction": "반응",
+      "free": "자유 행동"
+    },
+    "freq": {
+      "turn": "턴",
+      "minute": "분",
+      "hour": "시간",
+      "day": "일",
+      "week": "주",
+      "month": "개월",
+      "year": "년"
+    },
+    "reqKind": {
+      "item": "아이템 유형",
+      "owns": "피트/액션 소유"
+    },
+    "own": {
+      "feat": "피트",
+      "action": "액션"
+    },
+    "itemType": {
+      "any": "모든 물리 아이템",
+      "weapon": "무기",
+      "armor": "방어구",
+      "shield": "방패",
+      "equipment": "장비"
+    },
+    "weaponRange": {
+      "any": "전체",
+      "melee": "근접",
+      "ranged": "원거리"
+    },
+    "usage": {
+      "any": "무관",
+      "worn": "착용",
+      "held1": "한 손으로 듦",
+      "held2": "두 손으로 듦"
+    },
+    "subject": {
+      "self": "자신",
+      "ally": "아군",
+      "enemy": "적"
+    },
+    "who": {
+      "enemy": "적",
+      "ally": "아군",
+      "self": "자신",
+      "any": "누구나",
+      "prev": "앞 단계의 대상"
+    },
+    "range": {
+      "adjacent": "인접한",
+      "15": "15피트",
+      "30": "30피트",
+      "60": "60피트",
+      "sight": "시야 내"
+    },
+    "trigKind": {
+      "hit": "피격 시",
+      "attacked": "공격받을 때",
+      "act": "트레잇 행동 시",
+      "save": "내성 굴림 시",
+      "cast": "주문 시전 시"
+    },
+    "hitResult": {
+      "hit": "명중(성공 이상)",
+      "crit": "치명타"
+    },
+    "save": {
+      "any": "모든 내성",
+      "fortitude": "강인",
+      "reflex": "반사",
+      "will": "의지"
+    },
+    "saveResult": {
+      "any": "결과 무관",
+      "critsuccess": "대성공",
+      "success": "성공",
+      "failure": "실패",
+      "critfailure": "대실패"
+    },
+    "shape": {
+      "burst": "폭발",
+      "cone": "원뿔",
+      "line": "직선",
+      "emanation": "방출"
+    },
+    "check": {
+      "none": "판정 없이 바로 적용",
+      "strike": "명중 굴림 (공격)",
+      "save": "내성 굴림 (대상이 굴림)"
+    },
+    "dcMode": {
+      "class": "클래스 DC",
+      "key": "키 능력치 DC (10+키 능력 수정치+숙련)",
+      "auto": "자동 (주문 DC가 있으면 주문 DC, 없으면 클래스 DC)",
+      "spell": "주문 DC",
+      "higher": "클래스 DC·주문 DC 중 높은 값",
+      "fixed": "고정값"
+    },
+    "effKind": {
+      "target": "단일 대상",
+      "area": "범위 대상",
+      "action": "다른 액션 사용하기",
+      "spell": "주문 시전하기",
+      "gain": "추가 액션 얻기",
+      "attack": "공격(굴림판)",
+      "skill": "기능 판정(대결)",
+      "move": "이동",
+      "mark": "표식",
+      "equip": "무기 변경",
+      "guard": "수호 구역"
+    },
+    "resType": {
+      "damage": "피해",
+      "healing": "치유",
+      "condition": "상태 부여",
+      "bonus": "보너스",
+      "penalty": "페널티",
+      "fortune": "이점(두 번 굴려 높은 쪽)",
+      "misfortune": "불리점(두 번 굴려 낮은 쪽)",
+      "tempHP": "임시 HP",
+      "push": "밀어내기"
+    },
+    "when": {
+      "auto": "항상 적용",
+      "basic": "기본 내성 결과대로",
+      "critsuccess": "대성공 시",
+      "success": "성공 시",
+      "successplus": "성공 이상",
+      "failure": "실패 시",
+      "failureplus": "실패 이하",
+      "critfailure": "대실패 시",
+      "hit": "명중 시",
+      "crit": "치명타 시",
+      "miss": "빗나감 시"
+    },
+    "degree": {
+      "0": "대실패",
+      "1": "실패",
+      "2": "성공",
+      "3": "대성공"
+    },
+    "btype": {
+      "status": "상태",
+      "circumstance": "상황",
+      "item": "아이템"
+    },
+    "dur": {
+      "r1": "1라운드",
+      "r2": "2라운드",
+      "r3": "3라운드",
+      "r5": "5라운드",
+      "m1": "1분",
+      "m10": "10분",
+      "h1": "1시간",
+      "h8": "8시간",
+      "d1": "1일",
+      "perm": "해제 전까지",
+      "t1": "자신의 다음 턴 시작까지"
+    },
+    "dmg": {
+      "acid": "산성",
+      "bludgeoning": "타격",
+      "cold": "냉기",
+      "electricity": "전기",
+      "fire": "화염",
+      "force": "역장",
+      "mental": "정신",
+      "piercing": "관통",
+      "poison": "독",
+      "slashing": "참격",
+      "sonic": "음파",
+      "vitality": "활력",
+      "void": "공허",
+      "spirit": "영혼"
+    },
+    "sel": {
+      "ac": "AC",
+      "saving-throw": "모든 내성",
+      "fortitude": "강인",
+      "reflex": "반사",
+      "will": "의지",
+      "attack-roll": "명중 굴림",
+      "damage": "피해 굴림",
+      "perception": "지각",
+      "skill-check": "기능 판정",
+      "initiative": "선제권",
+      "speed": "이동 속도"
+    },
+    "cond": {
+      "blinded": "눈멂",
+      "clumsy": "서투름",
+      "concealed": "은폐됨",
+      "confused": "혼란",
+      "controlled": "조종당함",
+      "dazzled": "눈부심",
+      "deafened": "귀먹음",
+      "drained": "고갈",
+      "encumbered": "과적",
+      "enfeebled": "약화",
+      "fascinated": "매혹",
+      "fatigued": "피로",
+      "fleeing": "도주",
+      "frightened": "겁먹음",
+      "grabbed": "붙잡힘",
+      "immobilized": "이동불가",
+      "invisible": "투명",
+      "off-guard": "방어 불가",
+      "paralyzed": "마비됨",
+      "petrified": "석화됨",
+      "prone": "엎드림",
+      "quickened": "가속",
+      "restrained": "속박됨",
+      "sickened": "메스꺼움",
+      "slowed": "느려짐",
+      "stunned": "기절",
+      "stupefied": "우둔",
+      "unconscious": "의식불명",
+      "hidden": "숨음",
+      "observed": "관찰됨"
+    },
+    "trait": {
+      "concentrate": "집중",
+      "manipulate": "조작",
+      "attack": "공격",
+      "flourish": "화려함",
+      "press": "압박",
+      "open": "개시",
+      "move": "이동",
+      "auditory": "청각",
+      "visual": "시각",
+      "emotion": "감정",
+      "fear": "공포",
+      "mental": "정신",
+      "incapacitation": "무력화",
+      "healing": "치유",
+      "light": "빛",
+      "darkness": "어둠",
+      "death": "죽음",
+      "morph": "변신",
+      "polymorph": "폴리모프",
+      "fortune": "행운",
+      "misfortune": "불운",
+      "magical": "마법",
+      "arcane": "비전",
+      "divine": "신성",
+      "occult": "신비",
+      "primal": "원초",
+      "illusion": "환영",
+      "enchantment": "마법 부여",
+      "evocation": "방출",
+      "necromancy": "강령",
+      "transmutation": "변환",
+      "abjuration": "방호",
+      "divination": "예지",
+      "conjuration": "소환",
+      "fire": "화염",
+      "cold": "냉기",
+      "electricity": "전기",
+      "acid": "산성",
+      "sonic": "음파",
+      "poison": "독",
+      "force": "역장",
+      "vitality": "활력",
+      "void": "공허",
+      "spirit": "영혼"
+    },
+    "vfxRole": {
+      "cast": "시전 이펙트",
+      "main": "주 이펙트",
+      "buff": "이점 이펙트",
+      "debuff": "불리점 이펙트"
+    },
+    "desc": {
+      "activate": "활성화",
+      "frequency": "사용 빈도",
+      "requirements": "요구 사항",
+      "trigger": "트리거",
+      "to": "~",
+      "freq": "{span}에 {max}번",
+      "persistent": "지속",
+      "basic": "기본 ",
+      "rank": "{n}랭크",
+      "minRank": "기본 랭크",
+      "reqOwns": "{kind} '{name}'을(를) 가지고 있음",
+      "reqItem": "{desc} 장비",
+      "trigHit": "{subject}이(가) {range} 내에서 공격에 {result}됨",
+      "trigAttacked": "{subject}이(가) {range} 내에서 공격 대상이 됨",
+      "trigAct": "{range} 내의 {subject}이(가) {trait} 트레잇 행동을 함",
+      "trigSave": "{range} 내의 {subject}이(가) {save} 굴림 {result}",
+      "trigCast": "{range} 내의 {subject}이(가) 주문을 시전함",
+      "rDamage": "{formula} {type} 피해 {persistent}",
+      "rHealing": "{formula} 치유",
+      "rCondition": "{cond} 상태 ({dur})",
+      "rBonus": "{sel}에 {type} 보너스 +{value} ({dur})",
+      "rPenalty": "{sel}에 {type} 페널티 −{value} ({dur})",
+      "rFortune": "{sel} 이점 ({dur})",
+      "rMisfortune": "{sel} 불리점 ({dur})",
+      "rTempHP": "임시 HP {value} ({dur})",
+      "chkStrike": "Strike {n}회를 합니다.",
+      "chkSave": "{basic}{save} 굴림 ({dc})",
+      "self": "자신에게",
+      "target": "{who} 대상 ({range})",
+      "area": "{range} {size}피트 {shape} ({who})",
+      "gain": "이번 턴에 액션 {n}개를 추가로 얻습니다.",
+      "useAction": "액션 '{name}'을(를) 사용합니다.",
+      "useSpell": "주문 '{name}'({rank})을(를) 시전합니다.",
+      "gainStrike": "즉시 Strike 에만 쓸 수 있는 행동 {n}개를 얻는다.",
+      "atk": {
+        "single": "적 하나에게 Strike 를 한다. (사정거리: {range})",
+        "multi": "서로 다른 적 최대 {n}명에게 각각 Strike 를 한다. (사정거리: {range})",
+        "best": "적 하나에게 Strike 굴림을 {n}번 하고, 가장 높은 굴림 하나만 명중 여부로 쓰며 피해는 한 번만 굴린다. (사정거리: {range})",
+        "sweep": "공격 굴림 한 번을 인접한 모든 적에게 각각 적용하고, 명중한 적들에게 피해를 나눈다. (사정거리: {range})",
+        "pierce": "적 하나에게 Strike 를 한 뒤, 대상 방향으로 {len}피트 직선을 놓아 AC 가 공격 굴림 총합보다 낮은 모든 생물에게 피해를 준다. (사정거리: {range})"
+      },
+      "weaponReach": "무기",
+      "atkPenalty": "(-{n} 상황 페널티)",
+      "atkBonus": "(+{n} 상황 보너스)",
+      "bonusDie": "무기 피해 주사위를 하나 더 굴려 더한다.",
+      "ifPrev": "앞 단계가 성공하면:",
+      "skill": "적 하나의 {vs} 에 맞서 {stat} 판정을 한다. (사정거리: {range})",
+      "skillProne": "성공하면 대상이 넘어진다.",
+      "moveLeap": "도움닫기 없이 도약(Leap)한다.",
+      "moveHalf": "어떤 이동 유형이든 이동 속도의 절반만큼 이동한다.",
+      "moveFull": "어떤 이동 유형이든 이동 속도만큼 이동한다.",
+      "mark": "{range} 안의 적 하나를 판정 없이 표식으로 지정한다. 표식 대상에게 주는 무기 피해에 같은 유형의 {dice} 피해가 더해진다. 지속: {dur}.",
+      "equip": "들고 있는 무기를 집어넣고 이 능력을 부여한 무기를 손에 든다.",
+      "guard": "자신에게서 {len}피트 원뿔 {n}개를 놓는다. 한쪽 원뿔의 존재가 다른 쪽 원뿔의 아군에게 피해를 줄 때, 반응 없이 방패 막기를 대신할 수 있다.",
+      "prevTarget": "앞 단계의 대상",
+      "areaSelf": "자신에게서 {size}피트 {shape}, 대상: {who}",
+      "choose": "실패한 대상마다 선택지 중 {n}개를 사용자가 고른다.",
+      "mapDeferred": "이 행동의 모든 공격은 현재 MAP 으로 굴리고, 끝난 뒤에 공격 횟수를 한꺼번에 더한다.",
+      "mapNone": "이 행동의 공격에는 MAP 이 적용되지 않는다.",
+      "rPush": "공격자에게서 멀어지는 방향으로 {dist}피트 밀려난다"
+    },
+    "tracker": {
+      "stride": "이동",
+      "step": "신중한 발걸음",
+      "crawl": "기어가기",
+      "stand": "일어서기",
+      "strike": "Strike",
+      "manual": "수동 기록",
+      "blocked": "행동 불능 상태입니다!",
+      "over": "액션 칸을 초과했습니다!",
+      "quickened": "가속",
+      "slowedName": "느려짐",
+      "stunnedName": "기절",
+      "hide": "잠시 숨기기",
+      "show": "액션 트래커 보이기",
+      "varHint": "↻ 클릭: 소모 액션 변경",
+      "cancelHint": "우클릭: 취소 / 클릭: 설명",
+      "addHint": "클릭: 행동 수동 추가",
+      "lost": {
+        "slowed": "느려짐",
+        "stunned": "기절",
+        "incapacitated": "행동 불능"
+      },
+      "desc": {
+        "stride": "속도만큼 이동합니다. 이동한 거리가 속도를 넘으면 다음 이동 칸이 추가됩니다.",
+        "step": "5피트를 신중하게 이동합니다. 반응(이동 시 반응)을 유발하지 않습니다.",
+        "crawl": "엎드린 채로 5피트 기어갑니다.",
+        "stand": "엎드린 상태에서 일어납니다.",
+        "strike": "무기나 비무장 공격으로 Strike를 합니다.",
+        "other": "직접 추가한 액션입니다.",
+        "skill": "기본 액션을 사용했습니다.",
+        "spell": "주문을 시전했습니다.",
+        "action": "액션을 사용했습니다."
+      },
+      "costN": "액션 {n}개",
+      "extraStrike": "행동 폭증",
+      "extraStrikeTip": "Strike 에만 쓸 수 있는 추가 행동"
+    },
+    "rem": {
+      "strike": "Strike 리마인더",
+      "stride": "이동 리마인더",
+      "step": "신중한 발걸음 리마인더",
+      "hint": "클릭: 수행, 우클릭: 제거",
+      "moveNow": "{kind}: 토큰을 이동하세요. 이동하면 사라집니다.",
+      "left": "남은 횟수 {n}/{total}"
+    },
+    "card": {
+      "place": "{shape} {size}피트 배치",
+      "strike": "Strike {n}회 하기",
+      "selected": "선택한 토큰",
+      "apply": "대상에게 적용",
+      "gain": "이번 턴 액션 {n}개 획득",
+      "dmgRoll": "피해 굴림",
+      "healRoll": "치유 굴림",
+      "damaged": "{n} {type} 피해{mult}",
+      "healed": "{n} 치유",
+      "manual": "(수동 적용 필요)",
+      "nothing": "적용될 효과 없음",
+      "saveResult": "{name}: {save} DC {dc} — {degree}",
+      "strikeResult": "{name}: Strike {degree}",
+      "appliedTo": "{name}에게 적용",
+      "areaHead": "범위 안 대상",
+      "rollSave": "{name}: 내성 굴림",
+      "areaApply": "피해·효과 적용",
+      "rollDamage": "피해 굴림",
+      "dmgPrompt": "{name} — {degree}",
+      "confirmFriendly": "{name}은(는) 적대적 대상이 아닙니다. 그래도 적용합니까?",
+      "noSaves": "아직 내성 굴림을 하지 않은 대상: {names}",
+      "autoSave": "{name}: 자동 내성 굴림",
+      "nobody": "범위 안에 해당하는 대상이 없습니다.",
+      "hostileAuto": "적대 대상 {n}명은 자동으로 내성 굴림을 했습니다.",
+      "pcManual": "플레이어 캐릭터는 아래 버튼으로 직접 내성 굴림을 하세요.",
+      "gainStrike": "Strike 에만 쓸 수 있는 행동 {n}개를 얻음",
+      "skillLine": "{name} 판정 {total} → {target}: {degree}",
+      "gotCond": "{name}: {cond} 적용",
+      "bestLine": "{n}번 굴림: {totals}",
+      "atkLine": "{weapon} 공격 {total} → {target}: {degree}",
+      "dmgLine": "{name}: {n} 피해",
+      "sweepLine": "{weapon} 휩쓸기 {total} (인접 {n}명 중 {hits}명 명중)",
+      "sweepRow": "{name} (AC {ac}): {degree}",
+      "pierceLine": "{weapon} 관통 {total} → {target}",
+      "marked": "{name} 을(를) 표식으로 지정 ({dice} 추가 피해)",
+      "equip": "무기 변경: {from} → {to}",
+      "guardSet": "수호 구역 {n}개를 놓았다.",
+      "saveLine": "{name}: {save} {total} (DC {dc}) {degree}",
+      "pushed": "{n}피트 밀려남"
+    },
+    "chat": {
+      "created": "'{name}' 아이템을 만들었습니다.",
+      "submitted": "'{name}' 을(를) 제출했습니다.",
+      "needName": "이름을 입력하세요.",
+      "noGM": "접속 중인 GM 이 없습니다.",
+      "run": "효과 실행",
+      "resetUses": "사용 횟수 초기화",
+      "usesReset": "{name}: 사용 횟수를 초기화했습니다.",
+      "use": "사용",
+      "enchant": "부여",
+      "freqLabel": "사용 빈도",
+      "perLabel": "{n}{unit}마다"
+    },
+    "warn": {
+      "noAction": "사용할 액션을 찾지 못했습니다.",
+      "noSpell": "사용할 주문을 찾지 못했습니다.",
+      "noStrike": "사용할 Strike 가 없습니다.",
+      "noTarget": "대상을 지정하세요.",
+      "noUses": "{name}: 사용 횟수를 모두 소모했습니다.",
+      "notEnemy": "{name}: 적이 아니므로 제외했습니다.",
+      "notAlly": "{name}: 아군이 아니므로 제외했습니다.",
+      "outOfRange": "{name}: 사정거리 밖이라 제외했습니다.",
+      "selectToken": "토큰을 선택하세요.",
+      "noPerm": "권한이 없습니다.",
+      "noSkill": "해당 기능을 찾을 수 없습니다."
+    },
+    "warnB": {
+      "name": "이름이 비어 있습니다.",
+      "trigger": "트리거는 보통 반응/자유 행동에서 사용합니다.",
+      "reaction": "반응에는 트리거를 지정하는 것이 좋습니다.",
+      "noAction": "'액션 사용' 효과에 액션이 지정되지 않았습니다.",
+      "noSpell": "'주문 사용' 효과에 주문이 지정되지 않았습니다.",
+      "anyHost": "소모품에 아이템 유형 요구 사항이 없어 모든 물리 아이템에 부여할 수 있습니다."
+    },
+    "req": {
+      "needItem": "요구하는 장비를 착용·장비하고 있지 않습니다.",
+      "needOwn": "'{name}'을(를) 가지고 있지 않습니다."
+    },
+    "consumable": {
+      "intro": "사용하면 장비 하나를 지정해 아래 액션을 부여합니다. 부여된 장비를 착용하면 액션 탭에 나타납니다."
+    },
+    "enchant": {
+      "title": "{name} 사용",
+      "intro": "액션을 부여할 장비를 아래로 드래그 앤 드롭하세요.",
+      "drop": "여기에 장비를 놓기",
+      "notAllowed": "요구 사항에 맞지 않는 아이템입니다.",
+      "notOwned": "같은 캐릭터가 가진 아이템만 선택할 수 있습니다.",
+      "confirm": "부여",
+      "cancel": "취소",
+      "done": "{host}에 '{name}' 액션을 부여했습니다. 착용하면 액션 탭에 나타납니다."
+    },
+    "grant": {
+      "title": "부여된 액션: {name}"
+    },
+    "trig": {
+      "title": "{name} 트리거",
+      "ask": "{name}을(를) 사용하시겠습니까?",
+      "use": "사용",
+      "skip": "무시"
+    },
+    "list": {
+      "user": "제작자",
+      "status": "상태",
+      "empty": "제작 목록이 비어 있습니다.",
+      "rejectTitle": "반려 사유"
+    },
+    "status": {
+      "pending": "대기",
+      "approved": "승인",
+      "rejected": "반려"
+    },
+    "search": {
+      "world": "월드"
+    },
+    "settings": {
+      "mode": {
+        "bottom": "하단 가로",
+        "left": "왼쪽 세로",
+        "right": "오른쪽 세로",
+        "off": "끄기"
+      },
+      "pos": {
+        "auto": "자동(여백이 큰 쪽)",
+        "top": "위",
+        "bottom": "아래",
+        "left": "왼쪽",
+        "right": "오른쪽"
+      },
+      "trackerWorldEnabled": {
+        "name": "액션 트래커 사용 (월드)",
+        "hint": "끄면 모든 사용자에게서 트래커와 행동 기록이 비활성화됩니다."
+      },
+      "showOthersToPlayers": {
+        "name": "다른 액터의 차례도 모든 플레이어에게 표시",
+        "hint": "켜면 자신의 캐릭터가 아닌 다른 플레이어 캐릭터·NPC 의 차례에도 모든 플레이어에게 액션 트래커가 보입니다(숨김 전투자 제외). 끄면 자기 캐릭터의 차례에만 보입니다. GM 은 항상 봅니다."
+      },
+      "autoRun": {
+        "name": "액션 사용 시 효과 자동 실행",
+        "hint": "액션 탭에서 이 모듈의 액션을 사용하면 바로 효과 카드를 만듭니다."
+      },
+      "autoApply": {
+        "name": "피해/치유 자동 적용",
+        "hint": "내성·Strike 결과에 따라 피해와 치유를 대상에게 자동으로 적용합니다(저항·면역은 반영되지 않습니다)."
+      },
+      "enforceRequirements": {
+        "name": "요구 사항 검사",
+        "hint": "요구 사항을 만족하지 않으면 사용을 막습니다."
+      },
+      "enforceFrequency": {
+        "name": "사용 빈도 검사",
+        "hint": "사용 횟수를 모두 소모했으면 사용을 막습니다."
+      },
+      "triggersEnabled": {
+        "name": "트리거 감지",
+        "hint": "반응/자유 행동의 트리거 조건이 충족되면 사용 여부를 묻습니다."
+      },
+      "vfxPlay": {
+        "name": "JB2A 이펙트 재생",
+        "hint": "Sequencer 와 JB2A 가 켜져 있으면 액션 사용 시 이펙트를 재생합니다."
+      },
+      "trackerMode": {
+        "name": "액션 트래커 위치",
+        "hint": "내 화면에서만 적용됩니다."
+      },
+      "trackerBottom": {
+        "name": "하단 트래커 높이 오프셋(px)",
+        "hint": "하단 가로 트래커가 매크로 바와 겹치면 조절하세요."
+      },
+      "trackerScale": {
+        "name": "트래커 크기",
+        "hint": "내 화면에서만 적용됩니다."
+      },
+      "remindersEnabled": {
+        "name": "액션 리마인더 사용",
+        "hint": "액션 설명에서 Strike/이동 문장을 찾아 토큰 옆에 클릭 가능한 아이콘으로 표시합니다. 트래커와 별개로 끌 수 있습니다."
+      },
+      "reminderPos": {
+        "name": "리마인더 위치",
+        "hint": "토큰 기준 위치. '자동'은 화면에서 여백이 가장 큰 방향입니다."
+      },
+      "iconRoot": {
+        "name": "아이콘 시작 경로",
+        "hint": "아이콘 선택기가 처음 보여줄 폴더입니다. 하위 폴더와 이미지를 목록으로 표시합니다. (예: icons, modules/jb2a_patreon)"
+      },
+      "autoConvertItems": {
+        "name": "모든 아이템의 활성화를 액션으로 (GM)",
+        "hint": "이 모듈로 만들지 않은 아이템도 설명의 '활성화'(빈도·요구 사항·효과 포함)를 읽어, 장착하면 착용자의 액션 탭에 사용 가능한 액션으로 만듭니다. 해제하면 사라집니다."
+      },
+      "runeDescriptions": {
+        "name": "룬 설명을 아이템에 추가 (GM)",
+        "hint": "무기·방어구·방패에 장착된 속성 룬의 설명을 아이템 설명 하단에 접이식(클릭으로 펼침)으로 추가합니다. 룬에 활성화가 있으면 '모든 아이템의 활성화를 액션으로' 옵션이 이를 액션으로 만듭니다. 끄면 추가된 설명이 제거됩니다."
+      }
+    },
+    "dcShort": {
+      "class": "클래스 DC",
+      "key": "키 능력치 DC",
+      "auto": "시전자 DC(자동)",
+      "spell": "주문 DC",
+      "higher": "클래스·주문 DC 중 높은 값",
+      "fixed": "고정"
+    },
+    "picker": {
+      "title": "아이콘 선택",
+      "go": "이동",
+      "setRoot": "시작 경로로 저장",
+      "filter": "이름으로 거르기",
+      "close": "닫기",
+      "count": "폴더 {d}개 · 이미지 {f}개",
+      "fail": "경로를 열 수 없습니다.",
+      "rootSaved": "시작 경로를 저장했습니다."
+    },
+    "rune": {
+      "title": "룬"
+    },
+    "attach": {
+      "btn": "부착",
+      "manage": "부착 해제",
+      "titleItem": "{name}을(를) 붙일 장비",
+      "noHost": "붙일 수 있는 무기·방어구가 없습니다.",
+      "title": "{host}에 부착",
+      "attached": "부착됨 (눌러서 떼기)",
+      "pick": "보관함의 탈리스만·주문심장",
+      "none": "부착할 수 있는 탈리스만·주문심장이 없습니다.",
+      "detach": "떼기",
+      "talisman": "탈리스만",
+      "spellheart": "주문심장",
+      "cannot": "이 장비에는 부착할 수 없습니다.",
+      "onlyOne": "탈리스만은 장비당 하나만 부착할 수 있습니다.",
+      "done": "{name}을(를) {host}에 부착했습니다.",
+      "consumed": "{name}이(가) 사용되어 사라졌습니다."
+    },
+    "atkMode": {
+      "single": "한 대상 한 번",
+      "multi": "서로 다른 여러 대상",
+      "best": "한 대상 여러 번(최고값)",
+      "sweep": "인접한 모든 적(한 번 굴림)",
+      "pierce": "관통(직선)"
+    },
+    "atkRange": {
+      "weapon": "무기 사정거리",
+      "adjacent": "인접",
+      "15": "15피트",
+      "30": "30피트",
+      "60": "60피트"
+    },
+    "mapMode": {
+      "normal": "순서대로",
+      "deferred": "모두 끝난 뒤 한꺼번에",
+      "none": "적용 안 함"
+    },
+    "skill": {
+      "athletics": "운동",
+      "acrobatics": "곡예",
+      "deception": "기만",
+      "intimidation": "위협",
+      "thievery": "도둑질"
+    },
+    "vs": {
+      "ac": "AC",
+      "fortitude": "강인 DC",
+      "reflex": "반사 DC",
+      "will": "의지 DC",
+      "perception": "감지 DC"
+    },
+    "skillRes": {
+      "none": "추가 효과 없음",
+      "prone": "대상을 넘어뜨림"
+    },
+    "moveFrac": {
+      "full": "이동 속도 전체",
+      "half": "이동 속도의 절반"
+    },
+    "areaOrigin": {
+      "cursor": "클릭한 지점(템플릿 배치)",
+      "self": "자신에게서(방향만 클릭)"
+    },
+    "reqPrev": {
+      "any": "항상 실행",
+      "hit": "앞 단계가 명중/성공했을 때만"
+    },
+    "gainR": {
+      "any": "어떤 행동에든",
+      "strike": "Strike 에만"
+    },
+    "board": {
+      "pickTarget": "대상 선택…",
+      "allAdjacent": "인접한 모든 적",
+      "noTarget": "대상 없음",
+      "skipped": "건너뜀",
+      "roll": "굴리기",
+      "lineTitle": "직선 안의 생물 (체크한 대상이 피해를 입음)",
+      "lineHit": "AC 낮음",
+      "lineMiss": "AC 높음",
+      "lineAlly": "비적대",
+      "hintBest": "모두 굴린 뒤 가장 높은 굴림(강조 표시)을 클릭해 선택하세요.",
+      "hintMulti": "행마다 서로 다른 적을 고른 뒤 굴리세요.",
+      "hintSweep": "한 번 굴린 값이 인접한 모든 적의 AC 와 비교됩니다.",
+      "hintPierce": "굴린 뒤 직선 안의 대상을 확인하세요.",
+      "confirm": "확정",
+      "needDistinct": "대상이 서로 달라야 합니다.",
+      "pickFirst": "먼저 대상을 고르세요.",
+      "nothing": "선택 안 함",
+      "moved": "이동 완료",
+      "skip": "건너뛰기",
+      "pickTargetIntro": "대상을 고르세요.",
+      "skillLabel": "{name} ({vs})",
+      "atkN": "공격 {n}",
+      "atk": "공격",
+      "map": "다중 공격 페널티",
+      "noAdjacent": "인접한 적이 없습니다.",
+      "noEnemyInRange": "사정거리 안에 적이 없습니다.",
+      "leap": "도약",
+      "halfMove": "속도 절반",
+      "fullMove": "이동",
+      "moveText": "{note}: 최대 {ft}피트까지 토큰을 직접 옮긴 뒤 '이동 완료'를 누르세요.",
+      "pickWeapon": "손에 들 무기를 고르세요.",
+      "held": "든 상태",
+      "clickDir": "원뿔을 향할 방향을 화면에서 클릭하세요. (Esc 취소)",
+      "areaHit": "범위 안 대상 {n}: {names}",
+      "chooseIntro": "실패한 대상마다 사용할 효과를 고르세요. (최대 {n}개)",
+      "guardDir": "수호 원뿔 {n}/{total}: 향할 방향을 화면에서 클릭하세요. (Esc 취소)"
+    },
+    "guard": {
+      "title": "{name}의 수호",
+      "intro": "대신 방패 막기를 할 아군을 고르세요. (경도 {n} 만큼 피해 감소, 남은 피해는 방패가 입음)",
+      "line": "{victim}: 피해 {from} → {to}",
+      "chat": "{name}이(가) 아군을 대신해 방패 막기"
+    },
+    "samples": {
+      "gmOnly": "GM 만 만들 수 있습니다.",
+      "done": "샘플 액션 {made}개를 만들었습니다. (이미 있어서 건너뜀: {skipped})"
+    },
+    "cardtools": {
+      "target": "대상 변경",
+      "bonus": "보너스 추가",
+      "penalty": "페널티 추가",
+      "reset": "초기화",
+      "half": "절반",
+      "full": "일반",
+      "double": "두배",
+      "heal": "치유",
+      "revert": "되돌리기",
+      "line": "조정 결과: {name} · 합계 {total}{bonus}{ac} {degree}",
+      "origTarget": "원래 대상",
+      "pickTarget": "새 대상을 고르세요",
+      "targeted": "지정됨",
+      "bonusPrompt": "추가할 보너스",
+      "penaltyPrompt": "추가할 페널티",
+      "nothing": "되돌릴 기록이 없습니다."
+    },
+    "balKind": {
+      "feat": "피트",
+      "item": "아이템"
+    },
+    "bal": {
+      "kind": "평가 기준",
+      "level": "기준 레벨",
+      "k": {
+        "feat": "피트",
+        "item": "아이템",
+        "consumable": "소모품"
+      },
+      "grade": {
+        "veryweak": "매우 약함",
+        "weak": "약함",
+        "fair": "적절",
+        "strong": "강함",
+        "verystrong": "매우 강함"
+      },
+      "vs": "{kind} 레벨 {lv} 기준",
+      "score": "점수 {n} / 기준 {ref}",
+      "fitNone": "점수화할 효과가 없습니다",
+      "fitAll": "적합 레벨: 전 레벨 ({kind}) — 캐릭터 능력(무기)에 비례해 커지는 효과",
+      "fitOne": "적합 레벨: {kind} 레벨 {lv}",
+      "fitRange": "적합 레벨: {kind} 레벨 {lo}~{hi} (가장 근접 {best})",
+      "lvsTip": "레벨별 등급 (1~20)",
+      "lvTip": "레벨 {lv}: 기준 대비 {ratio}배",
+      "detail": "옵션별 점수",
+      "mod": "행동 수 보정 ×{a} · 사용 빈도 보정 ×{f}",
+      "basis": "PF2e 활성화 액션 {n}개를 같은 방식으로 점수화한 기준표",
+      "g": {
+        "damage": "피해",
+        "support": "지원·회복",
+        "control": "방해·제어",
+        "move": "이동"
+      },
+      "i": {
+        "damage": "피해",
+        "strike": "명중 굴림 무기 피해",
+        "attack": "무기 공격",
+        "healing": "치유",
+        "tempHP": "임시 체력",
+        "bonus": "보너스",
+        "penalty": "페널티",
+        "condition": "상태 이상",
+        "fortune": "행운",
+        "misfortune": "불운",
+        "push": "밀치기",
+        "skill": "기술 판정",
+        "move": "이동",
+        "gain": "행동 획득",
+        "action": "행동 사용",
+        "spell": "주문 사용",
+        "mark": "표식",
+        "guard": "수호",
+        "equip": "장비 변경"
+      },
+      "w": {
+        "empty": "효과가 없어 평가할 수 없습니다.",
+        "zero": "점수가 되는 옵션이 없습니다.",
+        "reactNoTrig": "반응 행동인데 트리거가 없습니다.",
+        "autoDebuff": "판정 없이 적에게 피해·상태를 주는 효과가 있어 과대평가될 수 있습니다.",
+        "noFreq": "사용 빈도 제한이 없는데 강한 편입니다. 빈도를 고려하세요.",
+        "freeStrong": "자유 행동치고 강한 편입니다.",
+        "mapNone": "여러 번 공격하면서 MAP가 없어 강력할 수 있습니다."
+      }
+    },
+    "grantUI": {
+      "title": "'{name}' 액션을 부여할 장비",
+      "intro": "장비를 아래로 끌어다 놓거나, 선택한 캐릭터의 장비 목록에서 고르세요. 그 장비를 착용하면 액터의 액션 탭에 이 액션이 생기고, 해제하면 사라집니다.",
+      "pickFrom": "{name}의 장비",
+      "has": "부여 {n}개",
+      "noItems": "요구 사항에 맞는 장비가 없습니다. 장비를 직접 끌어다 놓으세요.",
+      "noActor": "토큰을 선택하거나 캐릭터가 지정돼 있으면 장비 목록이 나타납니다. 장비를 직접 끌어다 놓을 수도 있습니다.",
+      "snapshot": "부여한 액션은 부여한 시점의 내용으로 복사됩니다. 이후 제작 목록에서 액션을 고쳐도 이미 부여된 액션은 바뀌지 않습니다.",
+      "notAllowed": "무기·방어구·방패·장신구 같은 장비에만 부여할 수 있습니다.",
+      "dup": "{host}에는 이미 '{name}' 액션이 부여돼 있습니다.",
+      "manageTitle": "{host}에 부여된 액션",
+      "manageIntro": "부여된 액션을 확인할 장비를 아래로 끌어다 놓으세요.",
+      "remove": "제거",
+      "removed": "부여된 액션을 제거했습니다.",
+      "none": "부여된 액션이 없습니다."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "pf2e-action-forge",
+  "title": "PF2e 행동 제작기 (Action Forge)",
+  "description": "선택 요소만으로 액션을 설계해 액션 또는 소모품(장비 부여형)으로 만들고, 전투 중 액션 트래커·액션 리마인더로 행동 수를 관리합니다. 주문 제작기(pf2e-spell-forge)와 연동할 수 있지만 필수는 아닙니다.",
+  "version": "0.3.2",
+  "authors": [{ "name": "Action Forge" }],
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [
+      { "id": "pf2e", "type": "system", "compatibility": { "minimum": "8.0.0", "verified": "8.0.0" } }
+    ],
+    "recommends": [
+      { "id": "sequencer", "type": "module" },
+      { "id": "jb2a_patreon", "type": "module" },
+      { "id": "pf2e-spell-forge", "type": "module" }
+    ]
+  },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/action-forge.css"],
+  "languages": [
+    { "lang": "ko", "name": "한국어", "path": "lang/ko.json" },
+    { "lang": "en", "name": "English (Korean text)", "path": "lang/ko.json" }
+  ],
+  "socket": true
+}
